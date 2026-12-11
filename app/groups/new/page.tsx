@@ -17,7 +17,8 @@ export default async function NewGroupPage() {
     return (
       <PageShell back="/" title={t.groups.newTitle}>
         <div className="card space-y-3">
-          <p className="font-semibold">{t.dashboard.needsEmailToCreate}</p>
+          <p className="font-semibold">{t.dashboard.guestCreateNotice}</p>
+          <p className="text-sm text-muted">{t.dashboard.guestCreateSpamHint}</p>
           <Link href="/account" className="btn-primary w-full">
             {t.dashboard.guestAction}
           </Link>

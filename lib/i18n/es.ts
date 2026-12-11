@@ -51,6 +51,9 @@ export const es = {
     guestNotice: "Has entrado como invitado. Vincula tu email para recibir los resultados y no perder tu cuenta.",
     guestAction: "Vincular email",
     needsEmailToCreate: "Para crear un grupo necesitas vincular tu email.",
+    guestCreateNotice:
+      "Para crear un grupo, vincula tu email. Así no perderás tus grupos si borras la app y podrás recibir avisos.",
+    guestCreateSpamHint: "Revisa la carpeta de spam: el código puede llegar ahí.",
   },
   join: {
     title: "Unirse a un grupo",
@@ -71,6 +74,7 @@ export const es = {
     code: "Código de 6 dígitos",
     verify: "Entrar",
     resend: "¿No te ha llegado? Pedir otro código",
+    spamHint: "¿No te ha llegado? Revisa la carpeta de spam o correo no deseado.",
     useLinkHint:
       "También puedes pulsar el enlace del email. Si tienes la app instalada en un iPhone, escribe el código aquí para que la sesión quede en la app.",
     logout: "Cerrar sesión",

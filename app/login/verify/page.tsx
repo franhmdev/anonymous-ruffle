@@ -40,6 +40,7 @@ export default async function VerifyCodePage({ searchParams }: PageProps<"/login
         <SubmitButton className="w-full">{t.auth.verify}</SubmitButton>
       </ActionForm>
       <p className="hint">{t.auth.useLinkHint}</p>
+      <p className="hint font-semibold">{t.auth.spamHint}</p>
       <Link href={`/login?${new URLSearchParams({ email, next: nextPath })}`} className="btn-link text-sm">
         {t.auth.resend}
       </Link>

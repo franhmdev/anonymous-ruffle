@@ -68,15 +68,9 @@ export default async function HomePage() {
           <Link href="/join" className="mb-4 flex items-center justify-center gap-2 text-lg font-extrabold text-brand">
             <LinkIcon size={20} /> {t.dashboard.join}
           </Link>
-          {user.email ? (
-            <Link href="/groups/new" className="btn-primary w-full text-xl">
-              <PlusIcon size={22} /> {t.dashboard.create}
-            </Link>
-          ) : (
-            <Link href="/account" className="btn-primary w-full">
-              {t.dashboard.guestAction}
-            </Link>
-          )}
+          <Link href="/groups/new" className="btn-primary w-full text-xl">
+            <PlusIcon size={22} /> {t.dashboard.create}
+          </Link>
         </div>
       </div>
     </PageShell>
