@@ -36,7 +36,7 @@ export default async function NewGroupPage() {
           <span className="font-extrabold">{t.groups.adminParticipates}</span>
         </label>
         <label className="flex items-start gap-3">
-          <input type="checkbox" name="surpriseMode" className="mt-1 size-5 accent-primary" />
+          <input type="checkbox" name="surpriseMode" defaultChecked className="mt-1 size-5 accent-primary" />
           <span>
             <span className="font-extrabold">{t.groups.surpriseMode}</span>
             <span className="hint block">{t.groups.surpriseModeHint}</span>
