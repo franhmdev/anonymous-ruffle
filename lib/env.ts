@@ -14,6 +14,7 @@ const schema = z.object({
   VAPID_PRIVATE_KEY: z.string().optional(),
   VAPID_SUBJECT: z.string().optional(),
   CRON_SECRET: z.string().optional(),
+  ADMIN_EMAIL: z.string().optional(),
   APP_URL: z.url().default("http://localhost:3000"),
 });
 

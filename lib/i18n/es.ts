@@ -342,6 +342,18 @@ export const es = {
     rateLimited: "Demasiadas peticiones. Espera un poco.",
     confirmRequired: "Confirma la acción para continuar.",
   },
+  adminView: {
+    title: "Panel de administración",
+    notAuthorized: "No tienes permiso para ver esta página.",
+    noGroups: "No hay grupos creados.",
+    groupCount: "{count} grupos",
+    admin: "Admin",
+    drawn: "Sorteado",
+    draft: "Pendiente",
+    noDraw: "Sin sortear",
+    giver: "Regala",
+    receiver: "A",
+  },
   offlinePage: {
     title: "Sin conexión",
     body: "No hay conexión a internet y esta página no está guardada en el dispositivo.",
