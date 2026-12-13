@@ -163,3 +163,9 @@ export const ShuffleIcon = (p: IconProps) => (
     <path d="M4 4l5 5" />
   </Icon>
 );
+
+export const ShieldIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5z" />
+  </Icon>
+);

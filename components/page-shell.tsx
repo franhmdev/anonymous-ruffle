@@ -12,6 +12,8 @@ type Props = {
   /** Right-side header control. Defaults to the settings link when `settings` is true. */
   action?: ReactNode;
   settings?: boolean;
+  /** Extra right-side header control rendered before the settings button (e.g. admin link). */
+  extraAction?: ReactNode;
   /**
    * `full`: the whole page is blue (home).
    * `hero`: blue header band; `overlap` content sits half over it, the rest on the light background.
@@ -20,7 +22,7 @@ type Props = {
   overlap?: ReactNode;
 };
 
-export function PageShell({ children, back, title, action, settings = false, tone = "hero", overlap }: Props) {
+export function PageShell({ children, back, title, action, settings = false, extraAction, tone = "hero", overlap }: Props) {
   const header = (
     <div className="relative mx-auto flex w-full max-w-xl items-center justify-between px-5 pt-[calc(env(safe-area-inset-top)+1rem)]">
       {back ? (
@@ -37,14 +39,17 @@ export function PageShell({ children, back, title, action, settings = false, ton
           <GiftIcon size={44} strokeWidth={1.8} />
         </span>
       )}
-      {action ??
-        (settings ? (
-          <Link href="/account" className="btn-icon" aria-label={t.nav.account}>
-            <SettingsIcon />
-          </Link>
-        ) : (
-          <span className="size-12" />
-        ))}
+      <div className="flex items-center gap-2">
+        {extraAction}
+        {action ??
+          (settings ? (
+            <Link href="/account" className="btn-icon" aria-label={t.nav.account}>
+              <SettingsIcon />
+            </Link>
+          ) : (
+            <span className="size-12" />
+          ))}
+      </div>
     </div>
   );
 

@@ -1,8 +1,18 @@
 import Link from "next/link";
-import { CalendarIcon, CheckCircleIcon, ClockIcon, GiftIcon, LinkIcon, PlusIcon, UsersIcon } from "@/components/icons";
+import {
+  CalendarIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  GiftIcon,
+  LinkIcon,
+  PlusIcon,
+  ShieldIcon,
+  UsersIcon,
+} from "@/components/icons";
 import { PageShell } from "@/components/page-shell";
 import { getCurrentUser } from "@/lib/auth/session";
 import { listMyGroups } from "@/lib/dal";
+import { env } from "@/lib/env";
 import { format, formatShortDate, t } from "@/lib/i18n";
 
 export default async function HomePage() {
@@ -10,9 +20,21 @@ export default async function HomePage() {
   if (!user) return <Landing />;
 
   const groups = await listMyGroups(user.id);
+  const isAdmin = Boolean(env.ADMIN_EMAIL && user.email === env.ADMIN_EMAIL);
 
   return (
-    <PageShell tone="full" settings title={t.dashboard.title}>
+    <PageShell
+      tone="full"
+      settings
+      title={t.dashboard.title}
+      extraAction={
+        isAdmin ? (
+          <Link href="/admin-view" className="btn-icon" aria-label={t.adminView.title}>
+            <ShieldIcon />
+          </Link>
+        ) : null
+      }
+    >
       {!user.email && (
         <div className="card mb-4 border-2 border-warn-border bg-warn-soft text-warn">
           <p className="font-semibold">{t.dashboard.guestNotice}</p>
